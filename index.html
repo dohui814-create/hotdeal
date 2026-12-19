@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>오늘의 특가 모음 🔥 | 주방·살림·생필품 핫딜</title>
+  <meta name="description" content="매일 오전·저녁 업데이트되는 주방·살림템, 생필품, 간편식 특가 모음집" />
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #191f28;
+      --sub: #6b7684;
+      --line: #e5e8eb;
+      --accent: #3182f6;
+      --accent-soft: #e8f3ff;
+      --hot: #f04452;
+      --hot-soft: #ffebed;
+      --green: #0ca678;
+      --green-soft: #e6fcf5;
+      --purple: #7048e8;
+      --purple-soft: #f3f0ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 16px 14px 56px;
+    }
+    header {
+      background: linear-gradient(135deg, #172030 0%, #26364d 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 22px 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 26px rgba(25, 31, 40, 0.1);
+    }
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ade80;
+    }
+    header h1 {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    header p {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.84);
+    }
+    .notice-bar {
+      background: #fff9db;
+      border: 1px solid #ffe066;
+      color: #5c4800;
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .search-box {
+      position: relative;
+      margin-bottom: 12px;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 13px 16px 13px 40px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      font-size: 15px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .search-box input:focus {
+      border-color: var(--accent);
+    }
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 16px;
+      color: var(--sub);
+      pointer-events: none;
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      flex: 0 0 auto;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--sub);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab.active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .section-head h2 {
+      font-size: 17px;
+      font-weight: 800;
+    }
+    .count {
+      font-size: 13px;
+      color: var(--sub);
+      font-weight: 700;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 520px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .card {
+      background: var(--card);
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(25, 31, 40, 0.06);
+    }
+    .thumb-wrap {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background: #f1f3f5;
+      overflow: hidden;
+    }
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .rank-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(25, 31, 40, 0.86);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+    .mall-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+    .mall-badge.gmarket {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+    .mall-badge.shorts {
+      background: var(--purple-soft);
+      color: var(--purple);
+    }
+    .body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 7px;
+    }
+    .cat {
+      font-size: 12px;
+      color: var(--sub);
+      font-weight: 600;
+    }
+    .title {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.38;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 41px;
+    }
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .price-main {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--hot);
+    }
+    .price-note {
+      font-size: 12px;
+      color: var(--sub);
+    }
+    .meta {
+      font-size: 12px;
+      color: var(--sub);
+    }
+    .btn {
+      margin-top: auto;
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: opacity 0.15s;
+    }
+    .btn.gmarket { background: var(--green); }
+    .btn:hover { opacity: 0.92; }
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 16px;
+      background: var(--card);
+      border-radius: 16px;
+      color: var(--sub);
+      font-size: 14px;
+    }
+    footer {
+      margin-top: 24px;
+      padding: 16px;
+      background: var(--card);
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--sub);
+      line-height: 1.6;
+    }
+    footer strong { color: var(--text); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="header-top">
+        <span class="live-badge"><span class="dot"></span> 매일 09:30 · 19:30 업데이트</span>
+        <span style="font-size:12px;opacity:.82;">2026.12.19 기준</span>
+      </div>
+      <h1>오늘의 특가 모음 🔥</h1>
+      <p>쇼츠·스레드 추천템부터 생필품·간편식까지, 지금 바로 살 수 있는 특가만 골라 모았어요.</p>
+    </header>
+
+    <div class="notice-bar">
+      💡 영상에서 보고 오셨다면 검색창에 <strong>제품 번호(예: 181)</strong>나 상품명을 입력해 바로 찾으세요!
+    </div>
+
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input id="searchInput" type="search" placeholder="상품명 또는 번호 검색 (예: 181, 물티슈, 갈비탕, 밀폐용기)" />
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-filter="all">전체</button>
+      <button class="tab" data-filter="베스트">🔥 인기 베스트</button>
+      <button class="tab" data-filter="생활·주방">🧼 생활·주방</button>
+      <button class="tab" data-filter="식품·간식">🍲 식품·간식</button>
+      <button class="tab" data-filter="토스쇼핑">💙 토스쇼핑</button>
+      <button class="tab" data-filter="G마켓">💚 G마켓</button>
+      <button class="tab" data-filter="쇼츠">🎬 쇼츠 추천템</button>
+    </div>
+
+    <div class="section-head">
+      <h2>🔥 오늘의 추천 특가</h2>
+      <span class="count" id="countLabel">13개 상품</span>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <footer>
+      <p><strong>이용 안내 및 제휴 고지</strong><br />
+      상품 사진이나 버튼을 누르면 해당 판매처 상품 페이지로 이동합니다. 일부 링크는 토스쇼핑 쉐어링크 등 제휴 활동의 일환으로, 구매 시 소정의 수수료를 지급받을 수 있습니다.<br />
+      가격·재고·배송 조건은 판매처 기준이며 시점에 따라 달라질 수 있습니다.</p>
+    </footer>
+  </div>
+
+  <script>
+    const PRODUCTS = [
+      {
+        code: "181",
+        title: "[181번] 롤키친 야채 회전 채칼 6종 세트 (그린)",
+        category: "생활·주방",
+        mall: "G마켓",
+        tags: ["쇼츠", "베스트"],
+        badge: "쇼츠 #181",
+        price: "29,670원",
+        note: "무료배송 · 12/21 출발",
+        rating: "주방 · 살림 추천템",
+        url: "https://item.gmarket.co.kr/Item?goodscode=4572409854",
+        img: "https://gdimg.gmarket.co.kr/4572409854/still/600"
+      },
+      {
+        code: "",
+        title: "베베앙 시그니처 물티슈 캡형, 100매, 10팩",
+        category: "생활·주방",
+        mall: "토스쇼핑",
+        tags: ["베스트"],
+        badge: "30일 내 최저가",
+        price: "특가 확인하기",
+        note: "내일도착 · 리뷰 2만+",
+        rating: "★ 4.8 · 리뷰 20,002",
+        url: "https://toss.shopping/_m/zNli1i34",
+        img: "https://shopping.toss.im/live/temp/2026-06-09/3d168097-a6da-4f99-9e12-5b8d3121e04e.jpeg"
+      },
+      {
+        code: "",
+        title: "숨 시그니처 물티슈, 63gsm, 70매, 10팩",
+        category: "생활·주방",
+        mall: "토스쇼핑",
+        tags: ["베스트"],
+        badge: "물티슈 3위",
+        price: "특가 확인하기",
+        note: "내일도착 · 공식판매",
+        rating: "★ 4.7 · 리뷰 5,436",
+        url: "https://toss.shopping/_m/hgUmpIfD",
+        img: "https://shopping.toss.im/live/taca/ai/ZGFhZTVh/QVB1QlhwdlZ0VmpuUzd3YTV2ODBheFpBcGJsR3EzUXladmY4cTFxb1FkYTU.png"
+      },
+      {
+        code: "",
+        title: "맛꾼 메추리알 장조림, 1kg, 2개",
+        category: "식품·간식",
+        mall: "토스쇼핑",
+        tags: ["베스트"],
+        badge: "조림반찬 1위",
+        price: "특가 확인하기",
+        note: "내일도착 · 공식판매",
+        rating: "★ 4.6 · 리뷰 16,801",
+        url: "https://toss.shopping/_m/rLubOzLv",
+        img: "https://shopping.toss.im/live/temp/2026-03-24/2eca8ca1-f347-4ec1-bbfa-56e8042f5e2d.jpeg"
+      },
+      {
+        code: "",
+        title: "외갓집 소갈비탕, 650g, 4팩",
+        category: "식품·간식",
+        mall: "토스쇼핑",
+        tags: ["베스트"],
+        badge: "즉석탕·찌개 3위",
+        price: "특가 확인하기",
+        note: "내일도착 · 공식판매",
+        rating: "★ 4.4 · 리뷰 4,553",
+        url: "https://toss.shopping/_m/XCZmsEiy",
+        img: "https://shopping.toss.im/live/taca/ai/OTM1MGU4/RnM5MDJscHNVblR1T1diVCtIeWl5dVg1RHMwVjhUU3ZmNEhBVFFBSGJWTT0.png"
+      },
+      {
+        code: "",
+        title: "이지앤프리 에어클립 김보관용기, 1L, 2개",
+        category: "생활·주방",
+        mall: "토스쇼핑",
+        tags: ["베스트"],
+        badge: "밀폐용기 1위",
+        price: "특가 확인하기",
+        note: "오늘출발 · 내일도착",
+        rating: "★ 4.5 · 리뷰 1,477",
+        url: "https://toss.shopping/_m/Jr85wm6d",
+        img: "https://shopping.toss.im/live/temp/2026-09-08/e3d23a22-2b87-4fac-a59d-cb8876295539.jpg"
+      },
+      {
+        code: "",
+        title: "수뜰리에 클린 퍼퓸 포밍 핸드워시, 일랑일랑향, 510ml, 2개",
+        category: "생활·주방",
+        mall: "토스쇼핑",
+        tags: [],
+        badge: "핸드워시 2위",
+        price: "30일 내 최저가",
+        note: "내일도착 · 공식판매",
+        rating: "★ 4.7 · 리뷰 19,265",
+        url: "https://toss.shopping/_m/JN07Z3zp",
+        img: "https://shopping.toss.im/live/temp/2025-07-23/d282d6f9-2583-4c2a-84c2-6927db02a36a.jpeg"
+      },
+      {
+        code: "",
+        title: "맥스앤맥스 이지밀 냉동밥&국 소분 밀폐용기, 20종세트",
+        category: "생활·주방",
+        mall: "토스쇼핑",
+        tags: [],
+        badge: "밀폐용기 2위",
+        price: "특가 확인하기",
+        note: "내일도착 · 공식판매",
+        rating: "★ 4.5 · 리뷰 819",
+        url: "https://toss.shopping/_m/tbRNayJx",
+        img: "https://shopping.toss.im/live/temp/2026-08-03/a8c0ca14-34eb-45c6-bede-da24aaf71a61.jpeg"
+      },
+      {
+        code: "",
+        title: "해피콜 브릭스 통3중 에칭 IH 궁중팬, 28cm, 블루",
+        category: "생활·주방",
+        mall: "토스쇼핑",
+        tags: [],
+        badge: "선착순특가",
+        price: "특가 확인하기",
+        note: "공식판매 · IH 겸용",
+        rating: "★ 4.6 · 리뷰 408",
+        url: "https://toss.shopping/_m/JIvWLZMc",
+        img: "https://shopping.toss.im/live/taca/ai/NzlmMzUy/QU0yYjJYYk15ZU16ak16TXhvZUp6TXpCeHpEY09Na3pERFRNd3pQVFBBM3o.png"
+      },
+      {
+        code: "",
+        title: "소소락 우리쌀 일반미 쌀떡국떡, 1kg, 3개",
+        category: "식품·간식",
+        mall: "토스쇼핑",
+        tags: [],
+        badge: "떡국떡 1위",
+        price: "특가 확인하기",
+        note: "선착순특가 · 내일도착",
+        rating: "★ 4.5 · 리뷰 6,423",
+        url: "https://toss.shopping/_m/nxpZ2YKC",
+        img: "https://shopping.toss.im/live/temp/2026-09-14/80982e90-0995-4885-9ae8-b6c6c43c1066.jpeg"
+      },
+      {
+        code: "",
+        title: "맛생각 시골 전통 된장찌개, 600g, 5개",
+        category: "식품·간식",
+        mall: "토스쇼핑",
+        tags: [],
+        badge: "즉석탕 10위",
+        price: "특가 확인하기",
+        note: "선착순특가 · 내일도착",
+        rating: "★ 4.7 · 리뷰 9,479",
+        url: "https://toss.shopping/_m/biVzb0B",
+        img: "https://shopping.toss.im/live/temp/2026-06-15/a8bbce69-1c12-4b6f-915a-53a9bbc47f2f.jpeg"
+      },
+      {
+        code: "",
+        title: "라버비 초고농축 건조기시트, 허그코튼, 120매입, 2개",
+        category: "생활·주방",
+        mall: "토스쇼핑",
+        tags: [],
+        badge: "건조기시트 3위",
+        price: "30일 내 최저가",
+        note: "내일도착 · 늦으면보상",
+        rating: "★ 4.7 · 리뷰 8,979",
+        url: "https://toss.shopping/_m/bzsfqd1",
+        img: "https://shopping.toss.im/live/temp/2026-02-03/cda6a953-de9c-4f7e-a6dc-5e616092971c.png"
+      },
+      {
+        code: "",
+        title: "봄내푸드 춘천닭갈비, 500g, 2개",
+        category: "식품·간식",
+        mall: "토스쇼핑",
+        tags: [],
+        badge: "선착순특가",
+        price: "특가 확인하기",
+        note: "베스트판매자",
+        rating: "★ 4.6 · 리뷰 3,024",
+        url: "https://toss.shopping/_m/rL2tLpw2",
+        img: "https://shopping.toss.im/live/taca/ai/NzM2OTYy/VStBcDlGdUk5Uk5xak1kQXJhZ2Z5YnlKZmNyMDlkTmpVcVFpNzZvV0NCMD0.png"
+      }
+    ];
+
+    let activeFilter = "all";
+    const grid = document.getElementById("grid");
+    const countLabel = document.getElementById("countLabel");
+    const searchInput = document.getElementById("searchInput");
+
+    function render() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = PRODUCTS.filter(p => {
+        const matchTab =
+          activeFilter === "all" ||
+          p.category === activeFilter ||
+          p.mall === activeFilter ||
+          (p.tags && p.tags.includes(activeFilter));
+        const matchQuery =
+          !q ||
+          p.title.toLowerCase().includes(q) ||
+          (p.code && p.code.includes(q)) ||
+          p.category.toLowerCase().includes(q) ||
+          p.mall.toLowerCase().includes(q);
+        return matchTab && matchQuery;
+      });
+
+      countLabel.textContent = `${filtered.length}개 상품`;
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty">조건에 맞는 특가 상품이 없어요.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => `
+        <article class="card">
+          <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="thumb-wrap">
+            <img src="${p.img}" alt="${p.title}" loading="lazy" />
+            <span class="rank-badge">${p.badge}</span>
+            <span class="mall-badge ${p.mall === 'G마켓' ? 'gmarket' : ''}">${p.mall}</span>
+          </a>
+          <div class="body">
+            <div class="cat">${p.category}</div>
+            <div class="title">${p.title}</div>
+            <div class="price-row">
+              <span class="price-main">${p.price}</span>
+              <span class="price-note">${p.note}</span>
+            </div>
+            <div class="meta">${p.rating}</div>
+            <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="btn ${p.mall === 'G마켓' ? 'gmarket' : ''}">특가 보러가기 →</a>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    document.getElementById("tabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab");
+      if (!btn) return;
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      btn.classList.add("active");
+      activeFilter = btn.dataset.filter;
+      render();
+    });
+
+    searchInput.addEventListener("input", render);
+    render();
+  </script>
+</body>
+</html>
